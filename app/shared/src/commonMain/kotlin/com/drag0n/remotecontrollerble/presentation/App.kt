@@ -53,8 +53,8 @@ fun App() {
         ) {
             composable("controller") {
                 ControllerScreen(
+                    viewModel = viewModel,
                     onNavigateToScan = { navController.navigate("scan") },
-                    sendSpeed = {left, right ->  viewModel.sendSpeed(left, right)}
                 )
             }
             composable("scan") {

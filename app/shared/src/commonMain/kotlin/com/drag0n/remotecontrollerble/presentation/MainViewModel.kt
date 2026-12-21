@@ -51,6 +51,7 @@ class MainViewModel(
                     val speed = currentSpeed.value
                     val payload = byteArrayOf(speed.left, speed.right)
                     try {
+                        println("Left: ${speed.left}")
                         peripheral.write(
                             characteristic = driveCharacteristic,
                             data = payload,
@@ -60,7 +61,7 @@ class MainViewModel(
 
                     }
                 }
-                delay(50.milliseconds)
+                delay(500.milliseconds)
             }
         }
     }

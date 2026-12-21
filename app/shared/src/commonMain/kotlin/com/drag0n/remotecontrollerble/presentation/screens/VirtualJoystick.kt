@@ -145,8 +145,8 @@ private fun calculateTankSpeeds(offset: Offset, maxDistance: Float): Pair<Byte, 
     val rawLeft = (throttle + turn).coerceIn(-1f, 1f)
     val rawRight = (throttle - turn).coerceIn(-1f, 1f)
 
-    val leftByte = (rawLeft * 127f).roundToInt().coerceIn(-127, 127).toByte()
-    val rightByte = (rawRight * 127f).roundToInt().coerceIn(-127, 127).toByte()
+    val leftByte = mapToMotorRange(rawLeft)
+    val rightByte = mapToMotorRange(rawRight)
 
     return leftByte to rightByte
 }

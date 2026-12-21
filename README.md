@@ -1,43 +1,38 @@
 This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM), Server.
 
-* [/app/iosApp](./app/iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+# RemoteControllerBLE — Мобильный пульт управления RC-машинкой
 
-* [/app/shared](./app/shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./app/shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./app/shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./app/shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+Кроссплатформенное мобильное приложение на **Kotlin Multiplatform (KMP)** и **Compose Multiplatform (CMP)** для управления радиоуправляемой машинкой на базе **ESP32** по протоколу **Bluetooth Low Energy (BLE)**.
 
-* [/core](./core/src) is for the code that will be shared between all targets in the project.
-  The most important subfolder is [commonMain](./core/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
-
-* [/server](./server/src/main/kotlin) is for the Ktor server application.
-
-### Running the apps
-
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
-
-- Android app: `./gradlew :app:androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :app:desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :app:desktopApp:run`
-- Server: `./gradlew :server:run`
-- iOS app: open the [/app/iosApp](./app/iosApp) directory in Xcode and run it from there.
-
-### Running tests
-
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :app:shared:testAndroidHostTest`
-- Desktop tests: `./gradlew :app:shared:jvmTest`
-- Server tests: `./gradlew :server:test`
-- iOS tests: `./gradlew :app:shared:iosSimulatorArm64Test`
+> 🔗 **Прошивка машинки (ESP-IDF / FreeRTOS / NimBLE):** []
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Возможности
+* **Поиск и подключение BLE:** Автоматическое сканирование устройств поблизости с таймаутом (10 сек), фильтрацией безымянных маячков и отслеживанием статуса соединения в реальном времени.
+* **Виртуальный джойстик (Canvas):** Плавное дифференциальное («танковое») управление двумя бортами одним пальцем с центральной мертвой зоной (8%) и масштабированием ШИМ под порог страгивания моторов (`100..127`).
+* **Непрерывная потоковая передача:** Отправка управляющих пакетов с частотой **20 Гц (каждые 50 мс)** в режиме `WriteWithoutResponse` для минимальной задержки и корректной работы аппаратного Fail-Safe на стороне контроллера.
+
+---
+
+## Протокол обмена данными (BLE GATT)
+* **Имя устройства:** `MY_CAR`
+* **Service UUID:** `0000ffe0-0000-1000-8000-00805f9b34fb` (`0xFFE0`)
+* **Characteristic UUID:** `0000ffe1-0000-1000-8000-00805f9b34fb` (`0xFFE1`, свойства: `WRITE`, `WRITE_NO_RSP`)
+* **Формат пакета (2 байта):**
+  * `Byte[0]` (`int8_t`): скорость левого борта (`-127..127`)
+  * `Byte[1]` (`int8_t`): скорость правого борта (`-127..127`)
+
+---
+
+## Технологический стек
+* **Язык и платформа:** Kotlin Multiplatform (Android / iOS ready)
+* **UI:** Compose Multiplatform, Material 3, Custom Canvas
+* **BLE:** Kable (`com.juul.kable:kable-core`)
+* **Асинхронность:** Kotlin Coroutines & Flow (`StateFlow`, `withTimeoutOrNull`)
+* **DI и навигация:** Koin, Jetpack Navigation Compose
+* **Архитектура:** MVVM + Repository pattern с разделением платформенных зависимостей (`expect`/`actual`)
+
+---
+
+## Скриншоты и демонстрация
