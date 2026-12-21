@@ -4,7 +4,7 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM), Se
 
 Кроссплатформенное мобильное приложение на **Kotlin Multiplatform (KMP)** и **Compose Multiplatform (CMP)** для управления радиоуправляемой машинкой на базе **ESP32** по протоколу **Bluetooth Low Energy (BLE)**.
 
-> 🔗 **Прошивка машинки (ESP-IDF / FreeRTOS / NimBLE):** []
+> 🔗 **Прошивка машинки (ESP-IDF / FreeRTOS / NimBLE):** [https://github.com/Alekspa1/Radio-Car]
 
 ---
 
