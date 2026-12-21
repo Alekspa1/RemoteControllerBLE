@@ -36,3 +36,10 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM), Se
 ---
 
 ## Скриншоты и демонстрация
+
+| Пульт управления (Виртуальный джойстик) | Поиск и подключение BLE |
+| :---: | :---: |
+| <img width="280" alt="Пульт управления" src="https://github.com/user-attachments/assets/28672a10-3794-4787-9955-58dde75291d7" /> | <img width="280" alt="Поиск BLE" src="https://github.com/user-attachments/assets/f0930fda-42bc-4f78-9dd9-be1b88fecdee" /> |
+
+
+
